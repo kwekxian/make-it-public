@@ -1,0 +1,97 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html {
+    font-family: 'Roboto', 'Noto Sans SC', 'Noto Sans TC', 'PingFang SC', 'PingFang TC', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 16px;
+  }
+
+  html.text-size-small {
+    font-size: 14px;
+  }
+
+  html.text-size-medium {
+    font-size: 16px;
+  }
+
+  html.text-size-large {
+    font-size: 18px;
+  }
+
+  body {
+    font-family: inherit;
+    font-variant-numeric: tabular-nums;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #7C3AED;
+    outline-offset: 2px;
+  }
+}
+
+/* Subtle bunny pattern for pastel blue sections */
+.bg-bunny-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%2393C5FD' stroke-opacity='0.28' stroke-width='1.5'%3E%3Cellipse cx='26' cy='20' rx='3.5' ry='8' transform='rotate(-8 26 20)'/%3E%3Cellipse cx='38' cy='20' rx='3.5' ry='8' transform='rotate(8 38 20)'/%3E%3Cellipse cx='32' cy='34' rx='10' ry='8.5'/%3E%3Ccircle cx='28.5' cy='33' r='1' fill='%2393C5FD' fill-opacity='0.3'/%3E%3Ccircle cx='35.5' cy='33' r='1' fill='%2393C5FD' fill-opacity='0.3'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+.dark .bg-bunny-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%2360A5FA' stroke-opacity='0.14' stroke-width='1.5'%3E%3Cellipse cx='26' cy='20' rx='3.5' ry='8' transform='rotate(-8 26 20)'/%3E%3Cellipse cx='38' cy='20' rx='3.5' ry='8' transform='rotate(8 38 20)'/%3E%3Cellipse cx='32' cy='34' rx='10' ry='8.5'/%3E%3Ccircle cx='28.5' cy='33' r='1' fill='%2360A5FA' fill-opacity='0.16'/%3E%3Ccircle cx='35.5' cy='33' r='1' fill='%2360A5FA' fill-opacity='0.16'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+@keyframes bunny-hop {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.animate-bunny-hop {
+  animation: bunny-hop 2.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-bunny-hop,
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Print Styles for Monthly Reports */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .print-break-avoid {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  aside,
+  nav,
+  header {
+    display: none !important;
+  }
+  main {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}
