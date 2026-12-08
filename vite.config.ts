@@ -6,9 +6,8 @@ import {defineConfig} from 'vite';
 import {VitePWA} from 'vite-plugin-pwa';
 
 export default defineConfig(() => {
-  base : '/make-it-public/',
-    })
   return {
+      base : '/make-it-public/',
     plugins: [
       react(),
       tailwindcss(),
