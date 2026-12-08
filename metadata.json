@@ -1,6 +1,0 @@
-{
-  "name": "Momo Weight",
-  "description": "A complete, privacy-first personal weight management, calorie, BMI, body fat, and exercise tracker stored locally on your device.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}
